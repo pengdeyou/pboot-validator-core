@@ -54,7 +54,7 @@ enum SchemaErrorEnum {
 
 // we could perhaps do clever things here to store each schema error, or have different types for the top
 // level error group, and other errors, we could perhaps also support error groups!?
-#[pyclass(extends=PyException, module="pboot.validator._core")]
+#[pyclass(extends=PyException, module="pboot_web.validator._core")]
 pub struct SchemaError(SchemaErrorEnum);
 
 impl fmt::Debug for SchemaError {

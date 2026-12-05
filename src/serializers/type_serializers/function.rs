@@ -426,7 +426,7 @@ impl_py_gc_traverse!(FunctionWrapSerializer {
 
 function_type_serializer!(FunctionWrapSerializer);
 
-#[pyclass(module = "pboot.validator._core")]
+#[pyclass(module = "pboot_web.validator._core")]
 pub(crate) struct SerializationCallable {
     serializer: Arc<CombinedSerializer>,
     extra_owned: ExtraOwned,
@@ -511,7 +511,7 @@ impl SerializationCallable {
     }
 }
 
-#[pyclass(module = "pboot.validator._core")]
+#[pyclass(module = "pboot_web.validator._core")]
 #[cfg_attr(debug_assertions, derive(Debug))]
 struct SerializationInfo {
     #[pyo3(get)]

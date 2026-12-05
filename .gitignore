@@ -14,3 +14,5 @@ __pycache__/
 .ruff_cache/
 .venv/
 uv.lock
+# maturin 构建产物
+*.so

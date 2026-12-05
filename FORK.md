@@ -22,16 +22,16 @@ scratch.
 - Distribution name `pydantic-core` → `pboot-validator-core`, crate name
   `pydantic-core` → `pboot-validator-core`, lib name `_pydantic_core` →
   `pboot_validator_core`.
-- Extension module `pydantic_core._pydantic_core` → `pboot.validator._core`
+- Extension module `pydantic_core._pydantic_core` → `pboot_web.validator._core`
   (maturin `module-name`, `#[pymodule] mod _core`, every `#[pyclass(module=...)]`
   declaration).
 - Python layer moved from `python/pydantic_core/` to
   `python/pboot/validator/core/` (`__init__.py`, `core_schema.py`, `py.typed`)
   and the type stubs to `python/pboot/validator/_core/`. The package therefore
-  lives inside the `pboot.validator` directory owned by `pboot-validator`, so
+  lives inside the `pboot_web.validator` directory owned by `pboot-validator`, so
   the two distributions are meant to be installed together.
-- `typing_extensions` → `pboot.typing`.
-- `common/missing_sentinel.rs` resolves `MISSING` from `pboot.validator.core`
+- `typing_extensions` → `pboot_web.typing`.
+- `common/missing_sentinel.rs` resolves `MISSING` from `pboot_web.validator.core`
   instead of `pydantic_core`.
 - `tests/conftest.py` aliases the new modules back to the `pydantic_core` import
   path, so the upstream suite stays a verbatim copy and remains diffable.

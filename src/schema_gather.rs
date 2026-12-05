@@ -12,7 +12,7 @@ use pyo3::types::{PyDict, PyList, PyString, PyTuple};
 use smallvec::SmallVec;
 
 /// A reference was pointing to a non-existing core schema.
-#[pyclass(extends=PyLookupError, module="pboot.validator._core._schema_gather", frozen)]
+#[pyclass(extends=PyLookupError, module="pboot_web.validator._core._schema_gather", frozen)]
 #[derive(Debug)]
 pub struct MissingDefinitionError {
     #[pyo3(get)]

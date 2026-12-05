@@ -39,7 +39,7 @@ classifiers = [
     'Environment :: WebAssembly :: Emscripten',
     'Typing :: Typed',
 ]
-dependencies = ['pboot-typing>=1.1.0']
+dependencies = ['pboot-typing>=2.0.0']
 dynamic = ['readme', 'version']
 
 [project.urls]
@@ -88,7 +88,7 @@ codspeed = [
 
 [tool.maturin]
 python-source = "python"
-module-name = 'pboot.validator._core'
+module-name = 'pboot_web.validator._core'
 bindings = 'pyo3'
 # when using `uv` to build `pydantic-core`, use the `dev` profile
 # can override by e.g. `make build-pgo` and then using `uv run --no-sync`

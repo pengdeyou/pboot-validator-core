@@ -14,28 +14,28 @@ from fractions import Fraction
 from re import Pattern
 from typing import TYPE_CHECKING, Any, Literal, Union, overload
 
-from pboot.typing import TypeVar, deprecated
+from pboot_web.typing import TypeVar, deprecated
 
 if sys.version_info < (3, 12):
-    from pboot.typing import TypedDict
+    from pboot_web.typing import TypedDict
 else:
     from typing import TypedDict
 
 if sys.version_info < (3, 11):
     from typing import TypeAlias
 
-    from pboot.typing import Protocol, Required
+    from pboot_web.typing import Protocol, Required
 else:
     from typing import Protocol, Required, TypeAlias
 
 if TYPE_CHECKING:
-    from pboot.validator.core import PydanticUndefined
+    from pboot_web.validator.core import PydanticUndefined
 else:
     # The initial build of pboot-validator-core requires PydanticUndefined to generate
     # the core schema; so we need to conditionally skip it. mypy doesn't like
     # this at all, hence the TYPE_CHECKING branch above.
     try:
-        from pboot.validator.core import PydanticUndefined
+        from pboot_web.validator.core import PydanticUndefined
     except ImportError:
         PydanticUndefined = object()
 
@@ -3556,7 +3556,7 @@ def typed_dict_schema(
     Returns a schema that matches a typed dict, e.g.:
 
     ```py
-    from pboot.typing import TypedDict
+    from pboot_web.typing import TypedDict
 
     from pydantic_core import SchemaValidator, core_schema
 

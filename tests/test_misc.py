@@ -24,7 +24,7 @@ from pydantic_core._pydantic_core import (
 
 @pytest.mark.parametrize('obj', [ValidationError, SchemaValidator, SchemaError])
 def test_module(obj):
-    assert obj.__module__ == 'pboot.validator._core'
+    assert obj.__module__ == 'pboot_web.validator._core'
 
 
 def test_version():

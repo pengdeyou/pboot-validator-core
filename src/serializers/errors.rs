@@ -32,7 +32,7 @@ impl<T: ser::Error> From<PyErr> for WrappedSerError<T> {
     }
 }
 
-#[pyclass(extends=PyValueError, module="pboot.validator._core")]
+#[pyclass(extends=PyValueError, module="pboot_web.validator._core")]
 #[derive(Debug, Clone)]
 pub struct PythonSerializerError {
     pub message: String,
@@ -74,7 +74,7 @@ pub(super) fn se_err_py_err(error: PythonSerializerError) -> PyErr {
     }
 }
 
-#[pyclass(extends=PyValueError, module="pboot.validator._core", frozen)]
+#[pyclass(extends=PyValueError, module="pboot_web.validator._core", frozen)]
 #[derive(Debug, Clone)]
 pub struct PydanticSerializationError {
     message: String,
@@ -117,7 +117,7 @@ enum UnexpectedValueMessage {
     UnionErrors(Vec<Py<PyBaseException>>),
 }
 
-#[pyclass(extends=PyValueError, module="pboot.validator._core", frozen)]
+#[pyclass(extends=PyValueError, module="pboot_web.validator._core", frozen)]
 #[derive(Debug, Clone)]
 pub struct PydanticSerializationUnexpectedValue {
     message: Option<UnexpectedValueMessage>,

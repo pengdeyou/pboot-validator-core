@@ -10,7 +10,7 @@ use crate::py_gc::PyGcTraverse;
 use super::line_error::ToErrorValue;
 use super::{ErrorType, ValError};
 
-#[pyclass(extends=PyException, module="pboot.validator._core")]
+#[pyclass(extends=PyException, module="pboot_web.validator._core")]
 #[derive(Debug, Clone)]
 pub struct PydanticOmit {}
 
@@ -36,7 +36,7 @@ impl PydanticOmit {
     }
 }
 
-#[pyclass(extends=PyException, module="pboot.validator._core")]
+#[pyclass(extends=PyException, module="pboot_web.validator._core")]
 #[derive(Debug, Clone)]
 pub struct PydanticUseDefault {}
 
@@ -56,7 +56,7 @@ impl PydanticUseDefault {
     }
 }
 
-#[pyclass(extends=PyValueError, module="pboot.validator._core", subclass, frozen)]
+#[pyclass(extends=PyValueError, module="pboot_web.validator._core", subclass, frozen)]
 #[derive(Debug, Clone, Default)]
 pub struct PydanticCustomError {
     error_type: String,
@@ -164,7 +164,7 @@ impl PydanticCustomError {
     }
 }
 
-#[pyclass(extends=PyValueError, module="pboot.validator._core", frozen)]
+#[pyclass(extends=PyValueError, module="pboot_web.validator._core", frozen)]
 #[derive(Debug, Clone)]
 pub struct PydanticKnownError {
     error_type: ErrorType,

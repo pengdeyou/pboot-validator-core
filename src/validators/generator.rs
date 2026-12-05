@@ -98,7 +98,7 @@ impl Validator for GeneratorValidator {
     }
 }
 
-#[pyclass(module = "pboot.validator._core")]
+#[pyclass(module = "pboot_web.validator._core")]
 #[derive(Debug)]
 struct ValidatorIterator {
     iterator: GenericIterator<'static>,

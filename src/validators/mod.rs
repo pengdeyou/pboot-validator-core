@@ -79,7 +79,7 @@ mod with_default;
 pub use self::validation_state::{Exactness, ValidationState};
 pub use with_default::DefaultType;
 
-#[pyclass(module = "pboot.validator._core", name = "Some")]
+#[pyclass(module = "pboot_web.validator._core", name = "Some")]
 pub struct PySome {
     #[pyo3(get)]
     value: Py<PyAny>,
@@ -114,7 +114,7 @@ impl PySome {
     }
 }
 
-#[pyclass(module = "pboot.validator._core", frozen)]
+#[pyclass(module = "pboot_web.validator._core", frozen)]
 #[derive(Debug)]
 pub struct SchemaValidator {
     validator: Arc<CombinedValidator>,

@@ -412,7 +412,7 @@ impl Validator for FunctionWrapValidator {
     }
 }
 
-#[pyclass(module = "pboot.validator._core")]
+#[pyclass(module = "pboot_web.validator._core")]
 #[derive(Debug)]
 struct ValidatorCallable {
     validator: InternalValidator,
@@ -444,7 +444,7 @@ impl ValidatorCallable {
     }
 }
 
-#[pyclass(module = "pboot.validator._core")]
+#[pyclass(module = "pboot_web.validator._core")]
 #[derive(Debug)]
 struct AssignmentValidatorCallable {
     updated_field_name: PyBackedStr,
@@ -523,7 +523,7 @@ pub fn convert_err(py: Python<'_>, err: PyErr, input: impl ToErrorValue) -> ValE
     }
 }
 
-#[pyclass(module = "pboot.validator._core", get_all)]
+#[pyclass(module = "pboot_web.validator._core", get_all)]
 pub struct ValidationInfo {
     config: Py<PyAny>,
     context: Option<Py<PyAny>>,

@@ -30,7 +30,7 @@ use super::types::ErrorType;
 use super::value_exception::PydanticCustomError;
 use super::{InputValue, ValError};
 
-#[pyclass(extends=PyValueError, module="pboot.validator._core", subclass, frozen)]
+#[pyclass(extends=PyValueError, module="pboot_web.validator._core", subclass, frozen)]
 #[derive(Clone)]
 #[cfg_attr(debug_assertions, derive(Debug))]
 pub struct ValidationError {
