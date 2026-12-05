@@ -132,3 +132,5 @@ jobs:
         with:
           packages-dir: dist
           skip-existing: true
+          # 留空则走 OIDC trusted publishing；配了 repo secret 就用 token
+          password: ${{ secrets.PYPI_API_TOKEN }}
