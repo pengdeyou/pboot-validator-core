@@ -120,6 +120,7 @@ jobs:
     name: publish to PyPI
     needs: [build, sdist]
     runs-on: ubuntu-latest
+    environment: pypi
     permissions:
       id-token: write
     steps:
