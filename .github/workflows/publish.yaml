@@ -43,6 +43,25 @@ jobs:
             core.info(`mint-token: ${res.status} ${text}`)
             if (!res.ok) core.setFailed(`${res.status} ${text}`)
 
+  check-publisher-noenv:
+    name: check publisher (no environment)
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.check_only == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const idToken = await core.getIDToken('pypi')
+            const res = await fetch('https://pypi.org/_/oidc/mint-token', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({ token: idToken }),
+            })
+            core.info(`mint-token: ${res.status} ${await res.text()}`)
+
   build:
     name: ${{ matrix.platform.os }} / ${{ matrix.platform.target }}${{ matrix.platform.manylinux && format(' / {0}', matrix.platform.manylinux) || '' }}
     if: github.event.inputs.check_only != 'true'
