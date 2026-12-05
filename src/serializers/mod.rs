@@ -36,7 +36,7 @@ pub enum WarningsArg {
     Literal(WarningsMode),
 }
 
-#[pyclass(module = "pydantic_core._pydantic_core", frozen)]
+#[pyclass(module = "pboot.validator._core", frozen)]
 #[derive(Debug)]
 pub struct SchemaSerializer {
     serializer: Arc<CombinedSerializer>,

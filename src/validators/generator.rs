@@ -98,7 +98,7 @@ impl Validator for GeneratorValidator {
     }
 }
 
-#[pyclass(module = "pydantic_core._pydantic_core")]
+#[pyclass(module = "pboot.validator._core")]
 #[derive(Debug)]
 struct ValidatorIterator {
     iterator: GenericIterator<'static>,

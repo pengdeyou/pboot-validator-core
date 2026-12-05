@@ -7,7 +7,7 @@ use pyo3::{PyTraverseError, PyVisit};
 use crate::py_gc::PyGcTraverse;
 use crate::tools::safe_repr;
 
-#[pyclass(module = "pydantic_core._pydantic_core", get_all, frozen, freelist = 100)]
+#[pyclass(module = "pboot.validator._core", get_all, frozen, freelist = 100)]
 #[derive(Debug, Clone)]
 pub struct ArgsKwargs {
     pub(crate) args: Py<PyTuple>,
@@ -53,7 +53,7 @@ impl ArgsKwargs {
 
 static UNDEFINED_CELL: PyOnceLock<Py<PydanticUndefinedType>> = PyOnceLock::new();
 
-#[pyclass(module = "pydantic_core._pydantic_core", frozen)]
+#[pyclass(module = "pboot.validator._core", frozen)]
 #[derive(Debug)]
 pub struct PydanticUndefinedType {}
 

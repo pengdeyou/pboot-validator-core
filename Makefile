@@ -1,7 +1,7 @@
 .DEFAULT_GOAL := all
-sources = python/pydantic_core tests wasm-preview/run_tests.py
+sources = python/pboot/validator/core tests wasm-preview/run_tests.py
 
-mypy-stubtest = uv run python -m mypy.stubtest pydantic_core._pydantic_core --allowlist .mypy-stubtest-allowlist
+mypy-stubtest = uv run python -m mypy.stubtest pboot.validator._core --allowlist .mypy-stubtest-allowlist
 # using --no-sync to avoid uv automatically rebuilding pydantic-core
 # TODO: it might be nice to use `MATURIN_PEP517_ARGS` to set the profile and
 # then use uv directly, but probably want
@@ -36,27 +36,27 @@ install-pgo:
 
 .PHONY: build-dev  ## Build the development version of the package
 build-dev:
-	@rm -f python/pydantic_core/*.so
+	@rm -f python/pboot/validator/*.so
 	$(uv-run-no-sync) maturin develop --uv
 
 .PHONY: build-prod  ## Build the production version of the package
 build-prod:
-	@rm -f python/pydantic_core/*.so
+	@rm -f python/pboot/validator/*.so
 	$(uv-run-no-sync) maturin develop --uv --release
 
 .PHONY: build-profiling  ## Build the profiling version of the package
 build-profiling:
-	@rm -f python/pydantic_core/*.so
+	@rm -f python/pboot/validator/*.so
 	$(uv-run-no-sync) maturin develop --uv --profile profiling
 
 .PHONY: build-coverage  ## Build the coverage version of the package
 build-coverage:
-	@rm -f python/pydantic_core/*.so
+	@rm -f python/pboot/validator/*.so
 	RUSTFLAGS='-C instrument-coverage' $(uv-run-no-sync) maturin develop --uv --release
 
 .PHONY: build-pgo  ## Build the PGO version of the package
 build-pgo:
-	@rm -f python/pydantic_core/*.so
+	@rm -f python/pboot/validator/*.so
 	$(uv-run-no-sync) maturin develop --uv --pgo
 
 .PHONY: build-wasm  ## Build the WebAssembly version of the package
@@ -75,7 +75,7 @@ format:
 lint-python:
 	uv run ruff check $(sources)
 	uv run ruff format --check $(sources)
-	uv run griffe dump -f -d google -LWARNING -o/dev/null python/pydantic_core
+	uv run griffe dump -f -d google -LWARNING -o/dev/null python/pboot/validator/core
 	$(mypy-stubtest)
 
 .PHONY: lint-rust  ## Lint rust source files
@@ -103,7 +103,7 @@ testcov: build-coverage
 	coverage run -m pytest
 	coverage report
 	coverage html -d htmlcov/python
-	coverage-prepare html python/pydantic_core/*.so
+	coverage-prepare html python/pboot/validator/*.so
 
 .PHONY: all  ## Run the standard set of checks performed in CI
 all: format build-dev lint test
@@ -122,7 +122,7 @@ clean:
 	rm -f .coverage.*
 	rm -rf build
 	rm -rf perf.data*
-	rm -rf python/pydantic_core/*.so
+	rm -rf python/pboot/validator/*.so
 
 .PHONY: help  ## Display this message
 help:

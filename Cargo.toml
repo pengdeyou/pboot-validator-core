@@ -1,10 +1,10 @@
 [package]
-name = "pydantic-core"
+name = "pboot-validator-core"
 version = "2.50.5"
 edition = "2024"
 license = "MIT"
-homepage = "https://github.com/pydantic/pydantic"
-repository = "https://github.com/pydantic/pydantic.git"
+homepage = "https://gitee.com/pboot-org/pboot-validator-core"
+repository = "https://gitee.com/pboot-org/pboot-validator-core.git"
 readme = "README.md"
 include = [
     "/pyproject.toml",
@@ -52,7 +52,7 @@ hashbrown = { version = "0.17", default-features = false, features = ["inline-mo
 indexmap = "2.14.0"
 
 [lib]
-name = "_pydantic_core"
+name = "pboot_validator_core"
 crate-type = ["cdylib", "rlib"]
 
 [profile.release]

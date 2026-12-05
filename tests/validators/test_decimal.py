@@ -611,7 +611,7 @@ def test_validate_max_digits_and_decimal_places_pydecimal_huge_exponent(
 import sys, _pydecimal
 sys.modules['decimal'] = _pydecimal
 import decimal
-from pydantic_core import SchemaValidator, ValidationError, core_schema as cs
+from pboot.validator.core import SchemaValidator, ValidationError, core_schema as cs
 
 v = SchemaValidator(cs.decimal_schema(**{schema_kwargs!r}))
 try:

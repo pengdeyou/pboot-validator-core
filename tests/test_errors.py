@@ -1181,7 +1181,7 @@ def test_errors_include_url_envvar(env_var, env_var_value, expected_to_have_url)
     Since it can only be set before `ValidationError.__repr__()` is first called,
     we need to spawn a subprocess to test it.
     """
-    code = "import pydantic_core; from pydantic_core import core_schema; pydantic_core.SchemaValidator(core_schema.int_schema()).validate_python('ooo')"
+    code = "import pboot.validator.core as pydantic_core; from pboot.validator.core import core_schema; pydantic_core.SchemaValidator(core_schema.int_schema()).validate_python('ooo')"
     env = os.environ.copy()
     # in case the ambient environment has env vars set
     env.pop('PYDANTIC_ERRORS_INCLUDE_URL', None)

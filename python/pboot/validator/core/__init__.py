@@ -3,9 +3,9 @@ from __future__ import annotations
 import sys as _sys
 from typing import Any as _Any
 
-from typing_extensions import Sentinel
+from pboot.typing import Sentinel
 
-from ._pydantic_core import (
+from pboot.validator._core import (
     ArgsKwargs,
     MultiHostUrl,
     PydanticCustomError,
@@ -31,12 +31,12 @@ from ._pydantic_core import (
 from .core_schema import CoreConfig, CoreSchema, CoreSchemaType, ErrorType
 
 if _sys.version_info < (3, 11):
-    from typing_extensions import NotRequired as _NotRequired
+    from pboot.typing import NotRequired as _NotRequired
 else:
     from typing import NotRequired as _NotRequired
 
 if _sys.version_info < (3, 12):
-    from typing_extensions import TypedDict as _TypedDict
+    from pboot.typing import TypedDict as _TypedDict
 else:
     from typing import TypedDict as _TypedDict
 

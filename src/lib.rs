@@ -69,7 +69,7 @@ pub fn from_json<'py>(
         .map_err(|e| map_json_error(json_bytes, &e))
 }
 
-pub fn get_pydantic_core_version() -> &'static str {
+pub fn get_version() -> &'static str {
     static PYDANTIC_CORE_VERSION: OnceLock<String> = OnceLock::new();
 
     PYDANTIC_CORE_VERSION.get_or_init(|| {
@@ -108,7 +108,7 @@ pub fn build_info() -> String {
 }
 
 #[pymodule(gil_used = false)]
-pub mod _pydantic_core {
+pub mod _core {
     #[allow(clippy::wildcard_imports)]
     use super::*;
 
@@ -128,7 +128,7 @@ pub mod _pydantic_core {
 
     #[pymodule_init]
     fn module_init(m: &Bound<'_, PyModule>) -> PyResult<()> {
-        m.add("__version__", get_pydantic_core_version())?;
+        m.add("__version__", get_version())?;
         m.add("build_profile", env!("PROFILE"))?;
         m.add("build_info", build_info())?;
         m.add("_recursion_limit", recursion_guard::RECURSION_GUARD_LIMIT)?;

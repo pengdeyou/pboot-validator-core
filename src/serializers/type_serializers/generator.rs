@@ -133,7 +133,7 @@ impl TypeSerializer for GeneratorSerializer {
     }
 }
 
-#[pyclass(module = "pydantic_core._pydantic_core")]
+#[pyclass(module = "pboot.validator._core")]
 pub(crate) struct SerializationIterator {
     iterator: Py<PyIterator>,
     #[pyo3(get)]

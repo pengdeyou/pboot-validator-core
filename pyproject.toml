@@ -3,8 +3,8 @@ requires = ['maturin>=1.16.0,<2']
 build-backend = 'maturin'
 
 [project]
-name = 'pydantic_core'
-description = "Core functionality for Pydantic validation and serialization"
+name = 'pboot-validator-core'
+description = 'The Rust validation core behind pboot-validator — a pydantic-core 2.50.5 fork.'
 requires-python = '>=3.10'
 license = 'MIT'
 license-files = ['LICENSE']
@@ -39,13 +39,13 @@ classifiers = [
     'Environment :: WebAssembly :: Emscripten',
     'Typing :: Typed',
 ]
-dependencies = ['typing-extensions>=4.16.0']
+dependencies = ['pboot-typing>=1.1.0']
 dynamic = ['readme', 'version']
 
 [project.urls]
-Homepage = 'https://github.com/pydantic'
+Homepage = 'https://gitee.com/pboot-org/pboot-validator-core'
 Funding = 'https://github.com/sponsors/samuelcolvin'
-Source = 'https://github.com/pydantic/pydantic/tree/main/pydantic-core'
+Source = 'https://gitee.com/pboot-org/pboot-validator-core'
 
 [dependency-groups]
 dev = ["maturin>=1.16"]
@@ -88,7 +88,7 @@ codspeed = [
 
 [tool.maturin]
 python-source = "python"
-module-name = "pydantic_core._pydantic_core"
+module-name = 'pboot.validator._core'
 bindings = 'pyo3'
 # when using `uv` to build `pydantic-core`, use the `dev` profile
 # can override by e.g. `make build-pgo` and then using `uv run --no-sync`
