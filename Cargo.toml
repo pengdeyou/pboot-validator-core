@@ -1,6 +1,6 @@
 [package]
 name = "pboot-validator-core"
-version = "3.0.0"
+version = "3.0.1"
 edition = "2024"
 license = "MIT"
 description = "The Rust validation core behind pboot-validator"
