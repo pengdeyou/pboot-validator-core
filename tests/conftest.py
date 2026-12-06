@@ -1,9 +1,8 @@
 from __future__ import annotations as _annotations
 
-# pboot: the distribution was renamed to pboot-validator-core and the modules
-# now live under pboot.validator. The upstream suite keeps importing
-# ``pydantic_core``; alias the new modules under the old names so the tests can
-# stay a verbatim copy of 2.50.5 and remain easy to diff against upstream.
+# pboot: the distribution is pboot-validator-core and the modules live under
+# pboot.validator. The suite imports the compiled extension under its historical
+# module names, so alias the new modules here and keep the tests uniform.
 import sys as _sys
 
 import pboot.validator._core as _pboot_core
@@ -13,7 +12,7 @@ import pboot.validator.core.core_schema as _pboot_core_schema
 _sys.modules.setdefault('pydantic_core', _pboot_core_pkg)
 _sys.modules.setdefault('pydantic_core.core_schema', _pboot_core_schema)
 _sys.modules.setdefault('pydantic_core._pydantic_core', _pboot_core)
-# upstream tests reach the raw extension as ``pydantic_core._pydantic_core``
+# the suite reaches the raw extension through the aliased submodule name
 _pboot_core_pkg._pydantic_core = _pboot_core
 
 import functools
