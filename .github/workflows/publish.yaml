@@ -1,0 +1,136 @@
+name: publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      check_only:
+        description: only check the trusted publisher claims
+        type: boolean
+        default: false
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  check-publisher:
+    name: check publisher (${{ matrix.environment }})
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.check_only == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        environment:
+          - pypi
+          - publish.yml
+          - publish.yaml
+    environment: ${{ matrix.environment }}
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const idToken = await core.getIDToken('pypi')
+            const res = await fetch('https://pypi.org/_/oidc/mint-token', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({ token: idToken }),
+            })
+            const text = await res.text()
+            core.info(`mint-token: ${res.status} ${text}`)
+            if (!res.ok) core.setFailed(`${res.status} ${text}`)
+
+  check-publisher-noenv:
+    name: check publisher (no environment)
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.check_only == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const idToken = await core.getIDToken('pypi')
+            const res = await fetch('https://pypi.org/_/oidc/mint-token', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({ token: idToken }),
+            })
+            core.info(`mint-token: ${res.status} ${await res.text()}`)
+
+  build:
+    name: ${{ matrix.platform.os }} / ${{ matrix.platform.target }}${{ matrix.platform.manylinux && format(' / {0}', matrix.platform.manylinux) || '' }}
+    if: github.event.inputs.check_only != 'true'
+    runs-on: ${{ matrix.platform.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        platform:
+          - { os: ubuntu-latest, target: x86_64, manylinux: auto }
+          - { os: ubuntu-latest, target: aarch64, manylinux: auto }
+          - { os: macos-latest, target: x86_64 }
+          - { os: macos-latest, target: aarch64 }
+          - { os: windows-latest, target: x64 }
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: |
+            3.10
+            3.11
+            3.12
+            3.13
+            3.14
+
+      - name: Build wheels
+        uses: PyO3/maturin-action@v1
+        with:
+          target: ${{ matrix.platform.target }}
+          manylinux: ${{ matrix.platform.manylinux || 'auto' }}
+          args: --release --out dist -i 3.10 3.11 3.12 3.13 3.14
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-${{ matrix.platform.os }}-${{ matrix.platform.target }}-${{ matrix.platform.manylinux || 'native' }}
+          path: dist
+          if-no-files-found: error
+
+  sdist:
+    name: sdist
+    if: github.event.inputs.check_only != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: PyO3/maturin-action@v1
+        with:
+          command: sdist
+          args: --out dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdist
+          path: dist
+          if-no-files-found: error
+
+  publish:
+    name: publish to PyPI
+    needs: [build, sdist]
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist
+          skip-existing: true
+          # 留空则走 OIDC trusted publishing；配了 repo secret 就用 token
+          password: ${{ secrets.PYPI_API_TOKEN }}

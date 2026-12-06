@@ -1,0 +1,18 @@
+target/
+dist/
+build/
+*.so
+*.dylib
+*.dll
+*.egg-info/
+__pycache__/
+*.pyc
+.benchmarks/
+.hypothesis/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+uv.lock
+# maturin 构建产物
+*.so
